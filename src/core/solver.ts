@@ -26,7 +26,7 @@ export const sectionOf = (group: BidGroup, picks: Picks): Section | undefined =>
   group.course.sections.find((s) => s.code === picks[group.id])
 
 export const classesFor = (person: Person, groups: BidGroup[], picks: Picks): Meeting[] =>
-  groups.filter((g) => g.members.includes(person)).flatMap((g) => sectionOf(g, picks)?.classes ?? [])
+  groups.filter((g) => g.members.some((m) => m.id === person.id)).flatMap((g) => sectionOf(g, picks)?.classes ?? [])
 
 type Partial = { chosen: [number, number][]; cost: number }
 
