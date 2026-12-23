@@ -50,7 +50,7 @@ const dates = (m: Meeting) => {
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   tr { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) auto; gap: 0 var(--s2); padding-block: var(--s3); border-bottom: 1px solid var(--line); }
   tr:last-child { border-bottom: 0; }
-  .table th, .table td { padding: 0; border: 0; }
+  .table tr > * { padding: 0; border: 0; }
   .classes { grid-column: 2; }
   .seats { grid-column: 3; grid-row: 1; }
   .exam { grid-column: 2 / -1; margin-top: var(--s1); }

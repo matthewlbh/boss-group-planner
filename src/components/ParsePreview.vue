@@ -5,6 +5,7 @@ import { formatMoment, joinNames, plural } from '../core/time'
 import { saveCourses } from '../core/workspace'
 import { changeWithUndo, courseByCode, now, workspace } from '../store'
 import AppButton from './AppButton.vue'
+import NextBar from './NextBar.vue'
 import SectionTable from './SectionTable.vue'
 
 const props = defineProps<{ result: ParseResult }>()
@@ -31,14 +32,14 @@ function save() {
 <template>
   <section class="stack" aria-labelledby="preview-title">
     <div class="stack-tight">
-      <h2 id="preview-title" tabindex="-1">Does this look right?</h2>
+      <h1 id="preview-title" tabindex="-1">Does this look right?</h1>
       <p class="soft">
         Found {{ plural(usable.length, 'course') }} with {{ plural(usable.reduce((n, c) => n + c.sections.length, 0), 'section') }}. Nothing is saved until you confirm.
       </p>
     </div>
 
     <div v-if="result.unread.length" class="note stack-tight" role="alert">
-      <h3>{{ plural(result.unread.length, 'line') }} could not be read</h3>
+      <h2 class="course">{{ plural(result.unread.length, 'line') }} could not be read</h2>
       <p class="small">Check whether anything important is missing. The rest is fine to save.</p>
       <ul class="unread small">
         <li v-for="u in result.unread" :key="u.line">
@@ -61,7 +62,7 @@ function save() {
         </div>
         <p v-if="missing.tried && !codeOk" id="missing-help" class="note note-danger small" role="alert">Type a course code with letters then numbers, such as CS102.</p>
       </template>
-      <h3 v-else>{{ c.code }} <span class="title">{{ c.title }}</span></h3>
+      <h2 v-else class="course">{{ c.code }} <span class="title">{{ c.title }}</span></h2>
       <p v-if="courseByCode(c.code)" class="note small">
         This replaces the {{ c.code }} you saved at {{ formatMoment(courseByCode(c.code)!.pastedAt) }}.
       </p>
@@ -69,16 +70,17 @@ function save() {
       <p v-else class="note note-danger small">No sections were found under this course, so it will not be saved.</p>
     </article>
 
-    <div class="row">
+    <NextBar>
+      <AppButton @click="emit('back')">Back to text</AppButton>
       <AppButton kind="primary" :disabled="!usable.length" @click="save">Save {{ plural(usable.length, 'course') }}</AppButton>
-      <AppButton @click="emit('back')">Change what I pasted</AppButton>
-    </div>
+    </NextBar>
   </section>
 </template>
 
 <style scoped>
+.course { font-size: var(--text-lg); font-stretch: var(--normal); }
 .title { font-weight: 450; }
-h2:focus { outline: none; }
+h1:focus { outline: none; }
 .unread { display: grid; gap: var(--s2); max-height: 16rem; overflow-y: auto; }
 .unread li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--s2); }
 .unread q { font-weight: 600; overflow-wrap: anywhere; }

@@ -36,6 +36,8 @@ const summary = computed(() => {
   return `${props.person.name}'s week. ${[...blocks.value].sort((a, b) => a.day - b.day || a.start - b.start)
     .map((b) => `${DAY_LONG[b.day]} ${formatRange(b)}: ${b.title} ${b.section ?? ''}`.trim()).join('. ')}.`
 })
+/** Lets DEMO101 break before its number on narrow screens, never inside it. */
+const breakable = (title: string) => title.match(/\d+[A-Z]*|[^\d-]+-?|-/gi) ?? [title]
 const place = (b: Block) => ({
   top: `calc(${(b.start / 60 - from.value)} * var(--hour))`,
   height: `calc(${(b.end - b.start) / 60} * var(--hour) - 2px)`,
@@ -57,7 +59,7 @@ const place = (b: Block) => ({
         class="block" :class="b.colour === undefined ? 'busy' : `course-${b.colour}`" :style="place(b)"
       >
         <span v-if="b.colour !== undefined" class="spine"></span>
-        <span class="title">{{ b.title }}</span>
+        <span class="title"><template v-for="(part, i) in breakable(b.title)" :key="i"><wbr v-if="i" />{{ part }}</template></span>
         <strong v-if="b.section">{{ b.section }}</strong>
         <span class="detail nums">{{ formatRange(b) }}</span>
         <span v-if="b.room" class="detail room">{{ b.room }}</span>

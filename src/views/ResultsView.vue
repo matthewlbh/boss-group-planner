@@ -23,7 +23,7 @@ const toggles: { key: keyof Preferences; label: string }[] = [
 
 /** While a new answer is on its way, an old one may name groups that no longer exist. */
 const options = computed(() => (solution.value?.options ?? []).filter((o) => groups.value.every((g) => g.id in o.picks)))
-const shown = ref(8)
+const shown = ref(6)
 const number = computed(() => Math.min(Math.max(1, Number(route.value.detail) || 1), options.value.length))
 const opened = computed(() => route.value.detail !== undefined && options.value.length > 0)
 
@@ -112,7 +112,9 @@ watch(opened, async (now) => {
 @media (max-width: 59.99rem) {
   .detail { display: none; }
   .opened .detail { display: grid; }
-  .opened .list, .opened .intro, .opened .why { display: none; }
+  .opened .list, .opened fieldset, .opened .why { display: none; }
+  /* The page heading stays for screen readers. */
+  .opened .intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (min-width: 60rem) {
   .split { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); }

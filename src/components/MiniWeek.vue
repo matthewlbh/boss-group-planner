@@ -30,7 +30,7 @@ const y = (minutes: number) => Math.min(100, Math.max(0, ((minutes / 60 - FROM) 
 </template>
 
 <style scoped>
-.mini { display: flex; gap: 3px; }
+.mini { display: flex; align-self: start; gap: 3px; }
 .day { display: grid; gap: 2px; justify-items: center; width: 14px; font-size: 0.6875rem; font-weight: 600; line-height: 1; color: var(--ink-soft); }
 .track { position: relative; width: 100%; height: 3.5rem; background: var(--desk); border-radius: 2px; }
 .bit { position: absolute; inset-inline: 0; background: var(--pattern); border: 1px solid var(--edge); border-radius: 2px; }

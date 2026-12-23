@@ -71,7 +71,7 @@ watch(() => route.value.step, async (step) => {
   <footer class="wrap small soft">
     <p>Everything stays in your browser. Not connected to BOSS or run by SMU.</p>
     <button v-if="hasPlan" type="button" class="link" @click="clearAll">Clear everything</button>
-    <a href="https://github.com/matthewlbh/boss-group-planner">Source code</a>
+    <a class="link" href="https://github.com/matthewlbh/boss-group-planner">Source code</a>
   </footer>
 
   <ShareDialog v-if="open === 'share'" @close="open = null" />
@@ -94,7 +94,7 @@ main:focus { outline: none; }
 main > .note { margin-bottom: var(--s4); }
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); padding-block: var(--s6) var(--s5); }
 footer p { flex: 1 1 20rem; }
-footer a, footer .link { color: var(--ink-soft); min-height: 1.5rem; }
+footer .link { color: var(--ink-soft); min-height: 1.5rem; }
 .skip { position: absolute; left: var(--s4); top: -4rem; z-index: 9; padding: var(--s3); background: var(--marker); color: var(--ink); }
 .skip:focus { top: var(--s2); }
 @media (min-width: 48rem) { main { padding-top: var(--s6); } }

@@ -42,10 +42,12 @@ export async function optionAsImage(workspace: Workspace, picks: Picks, number: 
     }
     return lines
   }
-  const fit = (text: string, width: number) => {
-    let short = text
-    while (short && ctx.measureText(short).width > width) short = short.slice(0, -1)
-    return short
+  /** Writes one line, shrinking it to fit. Only a very long name is ever cut, and then visibly. */
+  const line = (text: string, x: number, y: number, width: number, weight: number, size: number) => {
+    let [px, short] = [size, text]
+    for (font(weight, px); px > 14 && ctx.measureText(short).width > width; px--) font(weight, px - 1)
+    while (short.length > 1 && ctx.measureText(short).width > width) short = `${short.slice(0, -2)}…`
+    ctx.fillText(short, x, y)
   }
 
   // Measure first, because setting the canvas height clears it.
@@ -93,17 +95,16 @@ export async function optionAsImage(workspace: Workspace, picks: Picks, number: 
     ctx.fillStyle = colour.edge
     ctx.fillRect(PAD, y, 16, h)
     ctx.fillStyle = base.ink
-    font(600, 28)
-    ctx.fillText(fit(g.course.code, TAG - 44), PAD + 34, y + 16)
+    line(g.course.code, PAD + 34, y + 16, TAG - 44, 600, 28)
     font(800, 40)
     ctx.fillText(section.code, PAD + 34, y + 48)
-    let line = y + 12
+    let at = y + 12
     const x = PAD + TAG + 28
     font(700, 30)
-    for (const n of names) { ctx.fillText(n, x, line); line += 38 }
+    for (const n of names) { ctx.fillText(n, x, at); at += 38 }
     font(500, 26)
     ctx.fillStyle = base.soft
-    for (const d of details) { ctx.fillText(d, x, line); line += 34 }
+    for (const d of details) { ctx.fillText(d, x, at); at += 34 }
     y += h + 14
   }
 
@@ -136,10 +137,8 @@ export async function optionAsImage(workspace: Workspace, picks: Picks, number: 
       ctx.fillStyle = edge
       ctx.fillRect(bx, by, 8, bh)
       ctx.fillStyle = base.ink
-      font(700, 22)
-      if (bh > 24) ctx.fillText(fit(title, column - 26), bx + 16, by + 6)
-      font(500, 19)
-      if (bh > 56) ctx.fillText(fit(detail, column - 26), bx + 16, by + 32)
+      if (bh > 24) line(title, bx + 16, by + 6, column - 28, 700, 22)
+      if (bh > 56) line(detail, bx + 16, by + 32, column - 28, 500, 19)
     }
     for (const c of person.commitments) block(c.day, c.start, c.end, base.desk, base.line, c.label || 'Busy', formatRange(c))
     for (const g of groups.filter((x) => x.members.includes(person))) {

@@ -5,7 +5,7 @@ import { dismissToast, toast } from '../store'
 <template>
   <div class="host" role="status" aria-live="polite">
     <Transition>
-      <div v-if="toast" :key="toast.id" class="toast">
+      <div v-if="toast" class="toast">
         <span>{{ toast.text }}</span>
         <button v-if="toast.undo" type="button" @click="toast.undo()">Undo</button>
         <button v-else type="button" @click="dismissToast">OK</button>

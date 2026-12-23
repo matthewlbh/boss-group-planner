@@ -1,13 +1,24 @@
-import { bidGroups } from './problem'
+import { type BidGroup, bidGroups } from './problem'
 import { EARLY, LATE, daysOf, gapMinutes } from './ranking'
 import { classesFor, type Picks, sectionOf } from './solver'
-import { DAY_SHORT, formatDate, formatMoment, formatRange, joinNames, plural } from './time'
+import { DAY_SHORT, formatDate, formatMoment, formatRange, groupBy, joinNames, plural } from './time'
 import type { Meeting, Section, Workspace } from './types'
 
 export const classText = (m: Meeting) => `${DAY_SHORT[m.day]} ${formatRange(m)}`
 export const classesText = ({ classes }: Section) => classes.map(classText).join(', ') || 'No class times listed'
 export const examText = (m: Meeting) => `${formatDate(m.from)}, ${formatRange(m)}`
 export const seatsText = (seats: number | null) => (seats === null ? 'Seats unknown' : seats === 0 ? 'No seats left' : `${plural(seats, 'seat')} left`)
+
+/** Sections with fewer seats than people bidding for them. Split groups can end up in the same one. */
+export function shortSections(groups: BidGroup[], picks: Picks) {
+  const chosen = groups.flatMap((g) => {
+    const section = sectionOf(g, picks)
+    return section ? [{ code: g.course.code, section, needed: g.members.length }] : []
+  })
+  return [...groupBy(chosen, (c) => c.section).values()]
+    .map((same) => ({ ...same[0], needed: same.reduce((n, c) => n + c.needed, 0) }))
+    .filter(({ section, needed }) => section.seats !== null && section.seats < needed)
+}
 
 /** Short plain-language facts about an option, best news first. */
 export function highlights(workspace: Workspace, picks: Picks): { good: string[]; watch: string[] } {
@@ -25,11 +36,8 @@ export function highlights(workspace: Workspace, picks: Picks): { good: string[]
   if (all.some((c) => c.start >= LATE)) watch.push('Evening class')
   const gap = Math.max(...weeks.map(gapMinutes))
   if (gap >= 120) watch.push(`Up to ${Math.round(gap / 60)} hours between classes`)
-  for (const g of groups) {
-    const section = sectionOf(g, picks)
-    if (section?.seats != null && section.seats < g.members.length) {
-      watch.push(`${g.course.code} ${section.code}: ${section.seats || 'no'} ${section.seats === 1 ? 'seat' : 'seats'} for ${g.members.length}`)
-    }
+  for (const { code, section, needed } of shortSections(groups, picks)) {
+    watch.push(`${code} ${section.code}: ${section.seats || 'no'} ${section.seats === 1 ? 'seat' : 'seats'} for ${needed}`)
   }
   return { good, watch }
 }

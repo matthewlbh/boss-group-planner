@@ -175,6 +175,14 @@ describe('why-not explanations', () => {
     ])
   })
 
+  it('says it once when every section clashes in the same way', () => {
+    const other = course('IS999', [section('G1', [cls('Fri 12:00-15:15')], [exam('2027-04-26 13:00-15:00')])])
+    const people = [person('Sam', { CS102: 1, IS999: 1 }), person('Alex', { CS102: 2, IS999: 1 })]
+    expect(why({ courses: [cs102, other], people }, 'IS999#1', 'G1').reasons).toEqual([
+      'G1 has its exam at the same time as every CS102 section (26 Apr 2027, 13:00 to 15:00), so Sam and Alex cannot take both.',
+    ])
+  })
+
   it('names the courses when the clash only shows up in combination', () => {
     const a = course('AA100', [section('G1', [cls('Mon 09:00-10:00'), cls('Tue 09:00-10:00')]), section('G2', [cls('Fri 09:00-10:00')])])
     const b = course('BB100', [section('G1', [cls('Mon 09:00-10:00')]), section('G2', [cls('Wed 09:00-10:00')])])

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { copyText, download } from '../browser'
-import { classesText, examText, optionAsText, seatsText } from '../core/describe'
+import { classesText, examText, optionAsText, seatsText, shortSections } from '../core/describe'
 import { fallbacks, type Option, sectionOf } from '../core/solver'
 import { formatMoment } from '../core/time'
 import { optionAsImage } from '../exportImage'
@@ -18,6 +18,7 @@ const bids = computed(() => groups.value.flatMap((group) => {
   const section = sectionOf(group, props.option.picks)
   return section ? [{ group, section }] : []
 }))
+const short = computed(() => new Set(shortSections(groups.value, props.option.picks).map((s) => `${s.code} ${s.section.code}`)))
 const spare = computed(() => fallbacks(workspace.value, props.option.picks))
 
 const people = computed(() => workspace.value.people.filter((p) => groups.value.some((g) => g.members.some((m) => m.id === p.id))))
@@ -71,7 +72,7 @@ async function saveImage() {
           <div class="info">
             <span class="when nums">{{ classesText(section) }}</span>
             <span class="small soft">
-              <span :class="{ short: section.seats !== null && section.seats < group.members.length }">{{ seatsText(section.seats) }}</span>
+              <span :class="{ short: short.has(`${group.course.code} ${section.code}`) }">{{ seatsText(section.seats) }}</span>
               as of {{ formatMoment(group.course.pastedAt) }}
             </span>
           </div>

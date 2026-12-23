@@ -1,6 +1,6 @@
 import { commitmentClash, sectionClashes, type SectionClash } from './clash'
 import { bidGroups, type BidGroup, buildProblem, countSolutions, type Problem } from './problem'
-import { DAY_LONG, formatDate, formatRange, joinNames } from './time'
+import { DAY_LONG, formatDate, formatRange, groupBy, joinNames } from './time'
 import type { Commitment, Person, Section, Workspace } from './types'
 
 export interface Verdict {
@@ -10,6 +10,8 @@ export interface Verdict {
   options: number
   /** Empty when the section works. */
   reasons: string[]
+  /** Set when nothing is wrong with this section: these other courses are what cannot fit. */
+  blamedOn?: string
 }
 
 export type Change =
@@ -45,10 +47,29 @@ function commitmentReasons(section: Section, members: Person[]): string[] {
   )
 }
 
-function clashText(code: string, clash: SectionClash): string {
-  return clash.kind === 'exam'
-    ? `${code} has its exam at the same time (${formatDate(clash.b.from)}, ${formatRange(clash.b)})`
-    : `${code} has class at the same time (${DAY_LONG[clash.b.day]}, ${formatRange(clash.b)})`
+const whenText = ({ kind, b }: SectionClash) =>
+  kind === 'exam' ? `${formatDate(b.from)}, ${formatRange(b)}` : `${DAY_LONG[b.day]}, ${formatRange(b)}`
+
+/** Says why `section` cannot sit beside any of another course's sections, without repeating itself. */
+function blockedText(section: string, course: string, who: string, clashes: { code: string; clash: SectionClash }[], everySection: boolean): string {
+  const byReason = [...groupBy(clashes, ({ clash }) => `${clash.kind} ${whenText(clash)}`).values()]
+  const rest = everySection ? '' : ' The others clash with busy times.'
+  if (byReason.length === 1 && clashes.length > 1) {
+    const [{ clash }] = clashes
+    const which = everySection ? `every ${course} section` : `${course} ${joinNames(clashes.map((c) => c.code))}`
+    return clash.kind === 'exam'
+      ? `${section} has its exam at the same time as ${which} (${whenText(clash)}), so ${who} cannot take both.${rest}`
+      : `${section} is at the same time as ${which} (${whenText(clash)}), so ${who} cannot take both.${rest}`
+  }
+  const list = byReason.map((same) => {
+    const [{ clash }] = same
+    const codes = joinNames(same.map((c) => c.code))
+    const many = same.length > 1
+    return clash.kind === 'exam'
+      ? `${codes} ${many ? 'have their exams' : 'has its exam'} at the same time (${whenText(clash)})`
+      : `${codes} ${many ? 'have' : 'has'} class at the same time (${whenText(clash)})`
+  })
+  return `${section} leaves ${who} with no ${course} section: ${joinNames(list)}.${rest}`
 }
 
 /**
@@ -71,11 +92,11 @@ const sharedPeople = (groups: BidGroup[]) => [
 const bothOrAll = (groups: BidGroup[]) => (new Set(groups.map((g) => g.course.code)).size === 2 ? 'both' : 'all')
 const courseNames = (groups: BidGroup[]) => joinNames([...new Set(groups.map((g) => g.course.code))])
 
-function reasonsFor(p: Problem, g: number, s: number): string[] {
+function reasonsFor(p: Problem, g: number, s: number): Pick<Verdict, 'reasons' | 'blamedOn'> {
   const group = p.groups[g]
   const section = group.course.sections[s]
   const busy = commitmentReasons(section, group.members)
-  if (busy.length) return busy
+  if (busy.length) return { reasons: busy }
 
   // Does this section leave a neighbouring group with nothing to choose?
   const blocked = p.neighbours[g].flatMap((h) => {
@@ -85,22 +106,26 @@ function reasonsFor(p: Problem, g: number, s: number): string[] {
       return { code: them.code, clash: sectionClashes(section, them)[0] }
     })
     if (!clashes.length || clashes.some((c) => !c.clash)) return []
-    const who = namesOf(group.members.filter((m) => other.members.includes(m)))
-    const list = joinNames(clashes.map((c) => clashText(c.code, c.clash)))
-    const lead = `${section.code} leaves ${who} with no ${other.course.code} section`
-    const others = clashes.length < other.course.sections.length ? ' The rest clash with busy times.' : ''
-    return [`${lead}: ${list}.${others}`]
+    return [{
+      who: group.members.filter((m) => other.members.includes(m)),
+      say: (who: string) => blockedText(section.code, other.course.code, who, clashes, clashes.length === other.course.sections.length),
+    }]
   })
-  if (blocked.length) return blocked
+  // Split groups of one course often give the same reason, so their names are joined.
+  if (blocked.length) {
+    const sameReason = [...groupBy(blocked, (b) => b.say('')).values()]
+    return { reasons: sameReason.map((same) => same[0].say(namesOf(same.flatMap((b) => b.who)))) }
+  }
 
   const fixed = p.domains.map((d, i) => (i === g ? [s] : d))
   const knot = smallestKnot(p, fixed, g).filter((h) => h !== g)
   const others = knot.map((h) => p.groups[h])
   if (!countSolutions(p, 1, { only: knot })) {
-    return [`${section.code} is fine by itself, but ${courseNames(others)} cannot be made to fit whichever section you choose here.`]
+    const blamedOn = courseNames(others)
+    return { blamedOn, reasons: [`${section.code} is fine by itself, but ${blamedOn} cannot fit whichever section you choose here.`] }
   }
   const who = sharedPeople([group, ...others])
-  return [`${section.code} is fine by itself, but then ${courseNames(others)} cannot ${bothOrAll(others)} fit for ${namesOf(who)}.`]
+  return { reasons: [`${section.code} is fine by itself, but then ${courseNames(others)} cannot ${bothOrAll(others)} fit for ${namesOf(who)}.`] }
 }
 
 /** For every section of every bid group: how many options use it, or why none do. */
@@ -111,7 +136,7 @@ export function explainSections(workspace: Workspace): Verdict[] {
       const options = p.domains[g].includes(s)
         ? countSolutions(p, VERDICT_LIMIT, { domains: p.domains.map((d, i) => (i === g ? [s] : d)) })
         : 0
-      return { groupId: group.id, code: section.code, options, reasons: options ? [] : reasonsFor(p, g, s) }
+      return { groupId: group.id, code: section.code, options, ...(options ? { reasons: [] } : reasonsFor(p, g, s)) }
     }),
   )
 }

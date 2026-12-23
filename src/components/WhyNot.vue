@@ -14,7 +14,8 @@ const rows = computed(() => groups.value.map((group) => {
     group,
     split: groups.value.filter((g) => g.course.code === group.course.code).length > 1,
     works: mine.filter((v) => v.options),
-    out: mine.filter((v) => !v.options).map((v) => ({ ...v, section: group.course.sections.find((s) => s.code === v.code) })),
+    fine: mine.filter((v) => v.blamedOn),
+    out: mine.filter((v) => !v.options && !v.blamedOn).map((v) => ({ ...v, section: group.course.sections.find((s) => s.code === v.code) })),
   }
 }))
 </script>
@@ -23,14 +24,15 @@ const rows = computed(() => groups.value.map((group) => {
   <section class="panel stack" aria-labelledby="why-title">
     <h2 id="why-title">Why other sections do not work</h2>
     <ul class="courses">
-      <li v-for="{ group, split, works, out } in rows" :key="group.id">
+      <li v-for="{ group, split, works, fine, out } in rows" :key="group.id">
         <div class="row">
           <CourseTag :code="group.course.code" :colour="group.course.colour" />
           <PersonAvatar v-for="m in split ? group.members : []" :key="m.id" :person="m" />
-          <span>{{ works.length ? `${joinNames(works.map((v) => v.code))} ${works.length === 1 ? 'works' : 'work'}` : 'No section works' }}</span>
+          <span>{{ works.length ? `${joinNames(works.map((v) => v.code))} ${works.length === 1 ? 'works' : 'work'}` : 'No section works yet' }}</span>
         </div>
-        <p v-if="!out.length" class="soft">Every section can be part of an option.</p>
-        <ul v-else class="out">
+        <p v-if="fine.length">{{ joinNames(fine.map((v) => v.code)) }} {{ fine.length === 1 ? 'is' : 'are' }} fine here. The problem is {{ fine[0].blamedOn }}.</p>
+        <p v-else-if="!out.length" class="soft">Every section can be part of an option.</p>
+        <ul v-if="out.length" class="out">
           <li v-for="v in out" :key="v.code">
             <strong>{{ v.code }}</strong>
             <div>

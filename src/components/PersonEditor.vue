@@ -57,7 +57,7 @@ function applyCopy() {
 
 <template>
   <div class="stack">
-    <section class="panel stack">
+    <section class="panel stack-loose">
       <div class="who">
         <label class="field">Name<input class="input" :value="person.name" maxlength="40" autocomplete="off" @change="rename" /></label>
         <AppButton kind="danger" @click="remove">Remove</AppButton>

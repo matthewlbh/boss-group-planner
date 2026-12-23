@@ -1,4 +1,4 @@
-import { computed, reactive, ref, toRaw, watch } from 'vue'
+import { computed, reactive, ref, shallowRef, watch } from 'vue'
 import { bidGroups } from './core/problem'
 import { defaultPreferences, type Preferences } from './core/ranking'
 import { readWorkspace } from './core/share'
@@ -28,11 +28,12 @@ function save(key: string, value: unknown) {
   }
 }
 
-export const workspace = ref<Workspace>(load(KEY, readWorkspace, emptyWorkspace()))
+/** Always replaced, never edited in place. That makes undo a matter of keeping the old value. */
+export const workspace = shallowRef<Workspace>(load(KEY, readWorkspace, emptyWorkspace()))
 export const preferences = reactive<Preferences>(
   load(PREFS_KEY, (x) => ({ ...defaultPreferences, ...(x as Partial<Preferences>) }), { ...defaultPreferences }),
 )
-watch(workspace, (value) => save(KEY, value), { deep: true })
+watch(workspace, (value) => save(KEY, value))
 watch(preferences, (value) => save(PREFS_KEY, value))
 
 export const groups = computed(() => bidGroups(workspace.value))
@@ -49,10 +50,10 @@ export function editPerson(id: string, change: Partial<Person>) {
 
 // Short messages with an optional undo ----------------------------------------
 
-export const toast = ref<{ id: number; text: string; undo?: () => void } | null>(null)
+export const toast = ref<{ text: string; undo?: () => void } | null>(null)
 let timer = 0
 export function say(text: string, undo?: () => void) {
-  toast.value = { id: Date.now(), text, undo }
+  toast.value = { text, undo }
   window.clearTimeout(timer)
   timer = window.setTimeout(() => (toast.value = null), undo ? 9000 : 5000)
 }
@@ -63,10 +64,15 @@ export function dismissToast() {
 
 /** Applies a change and offers to undo it, which is kinder than asking "are you sure?". */
 export function changeWithUndo(next: Workspace, text: string) {
-  const before = structuredClone(toRaw(workspace.value))
+  const before = workspace.value
   workspace.value = next
   say(text, () => {
     workspace.value = before
     say('Undone.')
   })
+  // Undoing after a later edit would throw that edit away, so the offer ends there.
+  const stop = watch(workspace, () => {
+    stop()
+    if (toast.value?.text === text) dismissToast()
+  }, { flush: 'sync' })
 }

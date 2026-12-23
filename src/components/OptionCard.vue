@@ -46,6 +46,6 @@ const isSplit = (code: string) => groups.value.filter((g) => g.course.code === c
 .good::before { background: var(--ok); border-radius: var(--r-round); }
 .watch::before { background: var(--marker); border: 1.5px solid var(--ink); transform: rotate(45deg); }
 @media (min-width: 60rem) {
-  .card[aria-current='true'] { border-color: var(--ink); box-shadow: inset 6px 0 0 var(--marker); padding-left: 1.375rem; }
+  .card[aria-current='true'] { border-color: var(--ink); box-shadow: inset 6px 0 0 var(--marker); }
 }
 </style>
