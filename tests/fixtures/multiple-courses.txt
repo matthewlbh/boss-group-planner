@@ -1,0 +1,18 @@
+CS102 - Programming Fundamentals II
+ 	
+G1	Course outline:  Submit	 	Available: 0		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Mon	12:00	15:15	SCIS1 Seminar Room 2-1	EXAMPLE INSTRUCTOR
+EXAM	26-Apr-2027	26-Apr-2027	Mon	13:00	15:00		
+ 	
+COR-DEMO1704 - Made-up Core Course – Part A
+ 	
+G1	Course outline:  Submit	 	Available: 40		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Fri	08:15	11:30	Example Room 1	EXAMPLE INSTRUCTOR
+ 	
+DEM205A - Third Course
+G11	Course outline:  Submit	 	Available: 3		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Wed	19:00	22:15	Example Room 1	EXAMPLE INSTRUCTOR
+ 	

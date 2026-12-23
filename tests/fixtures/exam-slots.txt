@@ -1,0 +1,16 @@
+DEMO230 - Exams Differ
+G1	Course outline:  Submit	 	Available: 20		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Tue	12:00	15:15	Example Room 1	EXAMPLE INSTRUCTOR
+EXAM	26-Apr-2027	26-Apr-2027	Mon	13:00	15:00		
+ 	
+G2	Course outline:  Submit	 	Available: 20		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Tue	12:00	15:15	Example Room 1	EXAMPLE INSTRUCTOR
+EXAM	26-Apr-2027	26-Apr-2027	Mon	15:00	17:00		
+ 	
+G3	Course outline:  Submit	 	Available: 20		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Tue	12:00	15:15	Example Room 1	EXAMPLE INSTRUCTOR
+EXAM	29-Apr-2027	29-Apr-2027	Thu	13:00	15:00		
+ 	

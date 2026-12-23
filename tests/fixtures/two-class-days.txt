@@ -1,0 +1,7 @@
+DEMO210 - Twice a Week
+G1	Course outline:  Submit	 	Available: 20		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Mon	10:00	11:30	Example Room 1	EXAMPLE INSTRUCTOR
+CLASS	11-Jan-2027	18-Apr-2027	Thu	13:45	15:15	Example Room 2	EXAMPLE INSTRUCTOR
+EXAM	28-Apr-2027	28-Apr-2027	Wed	13:00	15:00		
+ 	

@@ -1,0 +1,21 @@
+CS102 - Programming Fundamentals II
+ 	
+G1	Course outline:  Submit	 	Available: 0		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Mon	12:00	15:15	SCIS1 Seminar Room 2-1	EXAMPLE INSTRUCTOR
+EXAM	26-Apr-2027	26-Apr-2027	Mon	13:00	15:00		
+ 	
+G2	Course outline:  Submit	 	Available: 1		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Mon	15:30	18:45	SCIS1 Seminar Room 2-1	EXAMPLE INSTRUCTOR
+EXAM	26-Apr-2027	26-Apr-2027	Mon	13:00	15:00		
+ 	
+G3	Course outline:  Submit	 	Available: 2		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Tue	12:00	15:15	SCIS1 Seminar Room 2-1	EXAMPLE INSTRUCTOR
+EXAM	26-Apr-2027	26-Apr-2027	Mon	13:00	15:00		
+ 	
+G4	Course outline:  Submit	 	Available: 0		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Tue	15:30	18:45	SCIS1 Seminar Room 2-1	EXAMPLE INSTRUCTOR
+EXAM	26-Apr-2027	26-Apr-2027	Mon	13:00	15:00		

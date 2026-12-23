@@ -1,0 +1,22 @@
+DEMO101 - Made-up Elective
+ 	
+G1	Course outline:  Submit	 	Available: 12		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Mon	12:00	15:15	Example Room 1	EXAMPLE INSTRUCTOR
+EXAM	27-Apr-2027	27-Apr-2027	Tue	09:00	11:00		
+ 	
+G2	Course outline:  Submit	 	Available: 30		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Wed	08:15	11:30	Example Room 1	EXAMPLE INSTRUCTOR
+EXAM	27-Apr-2027	27-Apr-2027	Tue	09:00	11:00		
+ 	
+G3	Course outline:  Submit	 	Available: 5		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Thu	15:30	18:45	Example Room 1	EXAMPLE INSTRUCTOR
+EXAM	26-Apr-2027	26-Apr-2027	Mon	14:00	16:00		
+ 	
+G4	Course outline:  Submit	 	Available: 18		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Thu	19:00	22:15	Example Room 1	EXAMPLE INSTRUCTOR
+EXAM	27-Apr-2027	27-Apr-2027	Tue	09:00	11:00		
+ 	

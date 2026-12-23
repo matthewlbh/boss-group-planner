@@ -1,0 +1,13 @@
+CLASS	11-Jan-2027	18-Apr-2027	Mon	12:00	15:15	Example Room 1	EXAMPLE INSTRUCTOR
+DEMO240 - Some Bad Lines
+G1	Course outline:  Submit	 	Available: 7		
+Type	Start Date	End Date	Day	Start Time	End Time	Room	Instructor
+CLASS	11-Jan-2027	18-Apr-2027	Mon	12:00	15:15	Example Room 1	EXAMPLE INSTRUCTOR
+CLASS	11-Jan-2027	18-Apr-2027	Funday	12:00	15:15	Example Room 1	EXAMPLE INSTRUCTOR
+CLASS	31-Feb-2027	18-Apr-2027	Mon	12:00	15:15	Example Room 1	EXAMPLE INSTRUCTOR
+CLASS	11-Jan-2027	18-Apr-2027	Mon	25:00	26:15	Example Room 1	EXAMPLE INSTRUCTOR
+CLASS	11-Jan-2027	18-Apr-2027	Mon	15:15	12:00	Example Room 1	EXAMPLE INSTRUCTOR
+CLASS	18-Apr-2027	11-Jan-2027	Mon	12:00	15:15	Example Room 1	EXAMPLE INSTRUCTOR
+CLASS	Mon	12:00
+Please log in again
+Submit
