@@ -1,0 +1,78 @@
+/* The design system in one place. Components may only use these values. */
+:root {
+  /* Surfaces and ink: a clean desk, white paper, navy pen, yellow highlighter. */
+  --desk: #edf1f7;
+  --paper: #ffffff;
+  --ink: #17233f;
+  --ink-soft: #4a5674;
+  --line: #ccd5e3;
+  --line-strong: #75819c;
+  --marker: #ffd23f;
+  --marker-hover: #ffc517;
+  --marker-soft: #fff4c7;
+  --danger: #a8271c;
+  --danger-soft: #fdebe8;
+  --ok: #1b6b4a;
+  --ok-soft: #e0f3e9;
+
+  /* One family; its width axis does the work a second typeface normally would. */
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --wide: 118%;
+  --normal: 100%;
+  --narrow: 78%;
+
+  /* Type scale, ratio about 1.2 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.375rem);
+
+  /* Spacing scale, 4px base */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4.5rem;
+
+  /* Radii grow with the size of the thing: block, control, panel. */
+  --r-block: 3px;
+  --r-control: 8px;
+  --r-panel: 14px;
+  --r-round: 999px;
+
+  /* Shadows are only for things that really float. */
+  --shadow-bar: 0 -1px 0 var(--line);
+  --shadow-float: 0 12px 40px rgb(23 35 63 / 22%);
+
+  --tap: 2.75rem;
+  --page: 70rem;
+  --quick: 140ms ease-out;
+  --smooth: 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Courses: light fill for text, dark edge for the patterned spine. */
+.course-0 { --fill: #c4dcff; --edge: #2a63b8; --pattern: linear-gradient(var(--edge), var(--edge)); }
+.course-1 { --fill: #ffcfc5; --edge: #b8432d; --pattern: repeating-linear-gradient(45deg, var(--edge) 0 3px, var(--fill) 3px 6px); }
+.course-2 { --fill: #c0ead0; --edge: #26774a; --pattern: repeating-linear-gradient(0deg, var(--edge) 0 3px, var(--fill) 3px 6px); }
+.course-3 { --fill: #dfd0fb; --edge: #6a43b0; --pattern: radial-gradient(circle at 4px 4px, var(--edge) 2.4px, var(--fill) 2.8px) 0 0 / 8px 8px; }
+.course-4 { --fill: #ffd9ab; --edge: #a65a0a; --pattern: linear-gradient(90deg, var(--edge) 0 2px, var(--fill) 2px 6px, var(--edge) 6px); }
+.course-5 { --fill: #b8e8e8; --edge: #17757a; --pattern: repeating-linear-gradient(-45deg, var(--edge) 0 5px, var(--fill) 5px 7px); }
+.course-6 { --fill: #ffcde6; --edge: #ac3375; --pattern: repeating-linear-gradient(0deg, var(--edge) 0 8px, var(--fill) 8px 11px); }
+.course-7 { --fill: #dfecA6; --edge: #63730f; --pattern: conic-gradient(var(--edge) 25%, var(--fill) 0 50%, var(--edge) 0 75%, var(--fill) 0) 0 0 / 8px 8px; }
+.course-8 { --fill: #d3dae7; --edge: #51607b; --pattern: repeating-linear-gradient(0deg, var(--edge) 0 1px, var(--fill) 1px 4px); }
+.course-9 { --fill: #ead3c6; --edge: #85543a; --pattern: repeating-linear-gradient(45deg, var(--edge) 0 1.5px, var(--fill) 1.5px 5px); }
+
+/* People: solid colours that carry white initials. */
+.person-0 { --who: #1f4e8c; --who-soft: #d5e2f4; }
+.person-1 { --who: #96321f; --who-soft: #f7dcd6; }
+.person-2 { --who: #1d6843; --who-soft: #d3ebdd; }
+.person-3 { --who: #5b3a96; --who-soft: #e3daf3; }
+.person-4 { --who: #7a5200; --who-soft: #f1e3c6; }
+.person-5 { --who: #8a2560; --who-soft: #f3d6e6; }
+.person-6 { --who: #0f6469; --who-soft: #cfe9ea; }
+.person-7 { --who: #46506a; --who-soft: #dde1ea; }
