@@ -28,7 +28,7 @@ Everything stays in your browser. There is no server, no account and no tracking
 
 ## Run it locally
 
-You need Node 22 or newer.
+You need Node 24 (24.15 or newer). Node 22.22.2 or newer within 22, and Node 26 or newer, also work. The test tools do not support Node 23 or 25.
 
 ```sh
 npm install
